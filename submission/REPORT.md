@@ -3,7 +3,7 @@
 Nhóm: Nguyễn Trọng Lâm (cá nhân) · Máy: Colab T4 (train, so sánh, export); bước 1 chạy thêm trên laptop Windows, chỉ cần tokenizer · Adapter: live do tôi tự train
 Đường: LogiX · Model: Qwen/Qwen3-0.6B
 Repo: K5-L3B-Track3-Day21-NguyenTrongLam-2A202603817-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: [điền link HF hoặc Drive] · Công cụ AI đã dùng: Claude (Claude Code) để đọc repo, sửa lỗi notebook Colab, giải thích output và soạn nháp báo cáo; mọi số liệu lấy từ `results/` và output của các script
+Link adapter / GGUF: Google Drive https://drive.google.com/drive/folders/12wYVPcyFTbNxal6i18356SUwdQlvmXKT (thư mục `lab21_backup`: adapter `n21-lora`, `gguf/` có Q8_0 và Q4_K_M, `results/`) · Công cụ AI đã dùng: Claude (Claude Code) để đọc repo, sửa lỗi notebook Colab, giải thích output và soạn nháp báo cáo; mọi số liệu lấy từ `results/` và output của các script
 
 ## 1 · Mask audit
 Ở mode `decision`, loss chỉ rơi vào quyết định cuối của dòng (task A-0002, quyết định 3/4): một `<tool_call>` gọi `assign_vehicle` cùng `<|im_end|>`, tức 37 / 1194 token (3.1%). Toàn bộ dữ liệu train có 3.1% token mang loss (34,400 / 1,118,648). System prompt, câu hỏi của người dùng, các lượt gọi tool trước đó và mọi `<tool_response>` chỉ là context. Tool result bị loại vì đó là dữ liệu do database trả về, không phải thứ model phải viết ra; nếu tính loss lên đó thì model học cách tự bịa kết quả tool. Khi render cả trajectory một lần, chỉ 1/4 lượt assistant có prompt inference là prefix của text train (template Qwen3 chỉ thêm `<think></think>` rỗng vào lượt cuối), nên mỗi quyết định phải được tách thành một dòng riêng.
