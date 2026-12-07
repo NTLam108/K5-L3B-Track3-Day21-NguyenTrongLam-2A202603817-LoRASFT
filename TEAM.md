@@ -4,7 +4,7 @@ Tên nhóm: cá nhân (nhóm 1 người) · Lớp: L3B · Repo: K5-L3B-Track3-Da
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | Nguyễn Trọng Lâm (trưởng nhóm) | 2A202603817 | làm toàn bộ: mask audit, train, so sánh, export, báo cáo | chưa |
+| 1 | Nguyễn Trọng Lâm (trưởng nhóm) | 2A202603817 | làm toàn bộ: mask audit, train, so sánh, export, báo cáo | rồi |
 
 # Cá nhân
 
